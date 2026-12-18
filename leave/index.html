@@ -4,20 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1218">
 <title>Triple 7 Services · Apply for leave</title>
 <meta property="og:title" content="Triple 7 Services · Apply for leave">
 <meta property="og:description" content="Scan, apply, and send it to your manager on WhatsApp.">
 <meta property="og:image" content="https://triple7services.github.io/logo.png">
 <meta property="og:type" content="website">
-<script>
-// Triple 7 Services: forwards short links to the staff leave app
-var APP = 'https://script.google.com/macros/s/AKfycbzlZhQq9pJYPqaYEFsU2hmmnojdck2EBdvRNDihat91s0ChM9Lqsnjtb40UNN7Faxw2/exec';
-var m = location.pathname.match(/\/a\/([A-Za-z0-9]{8,40})\/?$/);
-location.replace(m ? APP + '?a=' + m[1] : APP);
-</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1218;color:#eef1f5;font:16px system-ui,sans-serif;text-align:center}img{width:110px}a{color:#e5b53e}</style>
+<link rel="icon" href="/logo.png">
+<style>
+html,body{margin:0;height:100%;background:#0f1218;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#f4f5f7}
+.wait{position:fixed;inset:0;display:grid;place-items:center;color:#eef1f5;font:16px system-ui,sans-serif;text-align:center}
+.wait img{width:100px}.wait a{color:#e5b53e}
+</style>
 </head>
 <body>
-<div><img src="/logo.png" alt="Triple 7 Services"><p>Opening, please wait…</p><noscript><a href="https://script.google.com/macros/s/AKfycbzlZhQq9pJYPqaYEFsU2hmmnojdck2EBdvRNDihat91s0ChM9Lqsnjtb40UNN7Faxw2/exec">Tap here to continue</a></noscript></div>
+<div class="wait"><div><img src="/logo.png" alt="Triple 7 Services"><p>Opening, please wait…</p><p id="slow" hidden><a id="direct">Not opening? Tap here</a></p></div></div>
+<script>
+// Triple 7 Services: shows the Google Apps Script app inside this page, so the address stays short
+var APP = 'https://script.google.com/macros/s/AKfycbzlZhQq9pJYPqaYEFsU2hmmnojdck2EBdvRNDihat91s0ChM9Lqsnjtb40UNN7Faxw2/exec';
+var src = APP;
+var f = document.createElement('iframe');
+f.src = src; f.title = document.title; f.allow = 'clipboard-write';
+f.style.visibility = 'hidden'; f.onload = function () { f.style.visibility = 'visible'; };
+document.body.appendChild(f);
+document.getElementById('direct').href = src;
+setTimeout(function () { document.getElementById('slow').hidden = false; }, 8000);
+</script>
+<noscript><p style="color:#fff;text-align:center"><a style="color:#e5b53e" href="https://script.google.com/macros/s/AKfycbzlZhQq9pJYPqaYEFsU2hmmnojdck2EBdvRNDihat91s0ChM9Lqsnjtb40UNN7Faxw2/exec">Tap here to continue</a></p></noscript>
 </body>
 </html>
